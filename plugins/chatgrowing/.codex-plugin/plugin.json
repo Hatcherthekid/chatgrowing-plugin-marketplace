@@ -1,6 +1,6 @@
 {
   "name": "chatgrowing",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "ChatGrowing：按当前授权查询广告数据、生成报告，并使用服务端已开放的受治理配置与独立平台操作能力。",
   "author": {
     "name": "ChatGrowing"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "ChatGrowing",
     "shortDescription": "在当前授权范围内自由查询和分析广告数据，并形成配置草案",
-    "longDescription": "ChatGrowing Plugin 保持轻薄，保存稳定 OAuth 入口与意图级 Skills；资源、字段、指标口径和动态能力由服务端按当前授权提供。普通分析按问题使用 Schema/SQL，显式报告自行保存输入及产物。Host 未披露自定义 Tools 时，可使用共享相同授权与实现的 Resource Bridge。平台 Write 由独立 Action 用例承接，仅在服务端开放对应能力、资源授权和可信确认满足时可执行；未知结果先恢复，不重复发送。常规服务端修复不要求重新安装 Plugin；本次退出旧本地 helper 的客户端变化通过新版安装包交付。",
+    "longDescription": "ChatGrowing Plugin 保持轻薄，保存稳定 OAuth 入口与意图级 Skills；资源、字段、指标口径和动态能力由服务端按当前授权提供。普通分析按问题使用 Schema/SQL，显式报告自行保存输入及产物。Host 未披露自定义 Tools 时，可使用共享相同授权与实现的 Resource Bridge。平台 Write 由独立 Action 用例承接，仅在服务端开放对应能力、资源授权和可信确认满足时可执行；未知结果先恢复，不重复发送。常规服务端修复不要求重新安装 Plugin；Codex 本地视频通过插件内独立传输脚本和同一登录的短期授权上传；发布前核对目标频道与隐私设置。",
     "developerName": "ChatGrowing",
     "category": "Data & Analytics",
     "capabilities": [

@@ -32,7 +32,7 @@ description: 管理当前企业已授权的 YouTube 频道与素材；用于频�
 ## 任务选择
 
 - 查看频道或最近视频：使用工作区或视频列表；精确对象使用视频详情。只把当前授权版本且未过期的观察写成可见事实。
-- 上传新视频：先检查当前 Host 是否真正支持远程 `material_intake_receive` 的 `file` 参数，并只接收用户明确选定的文件。Host 不支持时，使用已正式发布的 ChatGrowing 网页上传入口让用户选择文件，再从服务端回读固定 `file_id` 与素材版本；如果网页入口尚未发布，应准确报告文件接收能力缺口，不宣称上传成功。选择频道模板或逐项补齐发布字段。使用 `material_distribution_batch_submission_preview` 核对固定文件、频道、可见性和发布字段；用户本轮指令已明确覆盖清单时，调用 `material_distribution_batch_submit` 一次提交，不重复请求确认。仅在用户意图或关键字段不明确时追问。审核是可选意见，不代替发布指令。
+- 上传新视频：先检查当前 Host 是否真正支持远程 `material_intake_receive` 的 `file` 参数，并只接收用户明确选定的文件。Codex 提供本地路径时，按下方“本地文件直传”使用随包传输脚本与 `material_local_transfer_prepare`；不要求用户去网页重选文件。网页仅为用户主动选择的备用入口。当前 Host 无附件能力且未安装传输脚本或新工具未发现时，准确报告对应缺口，不能重复要求附加同一文件。选择频道模板或逐项补齐发布字段。使用 `material_distribution_batch_submission_preview` 核对固定文件、频道、可见性和发布字段；用户本轮指令已明确覆盖清单时，调用 `material_distribution_batch_submit` 一次提交，不重复请求确认。仅在用户意图或关键字段不明确时追问。审核是可选意见，不代替发布指令。
 - 复制已有素材：从源素材创建独立变体，再修改新变体的发布字段。复制不继承旧审核；封面和字幕等专属附件需要重新选择。
 - 修改已发布视频：先以当前视频绑定的素材创建新版本或变体，保存需要修改的发布字段，再预览精确视频操作并请求用户确认。删除先预览精确频道、视频 ID 和标题；用户已明确要求删除该对象时，该指令即为确认，可调用 `material_video_operation_confirm`，无需再等待 Host 弹窗。目标不明确或用户仅要求查看时不得删除。删除不可恢复，结果未知时只对账原操作，不换键重发。
 - 批量发布：固定源版本、频道和配置清单，`prepare` 后读取 `submission_preview`；用户指令覆盖每一项时，以预览返回的 `manifest_digest` 和稳定 `request_key` 调用一次 `submit`。内部保存草稿不再要求用户操作；逐项结果是事实，批次完成状态不能替代逐项成功、失败或未知。不得因本地进程重启或工具调用取消而换键新建发布批次。
@@ -46,6 +46,18 @@ description: 管理当前企业已授权的 YouTube 频道与素材；用于频�
 
 ## 免安装文件接收与发布
 
-通过正式远程 MCP 完成 ChatGrowing 连接和频道权限检查。文件字节只走当前 Host 已验证可用的 `material_intake_receive` 文件参数，或用户在已发布 ChatGrowing 网页中主动选择文件；不要从模型文本参数发送本地路径、视频字节或 Host token。不可把“工具声明有 file 参数”直接当作当前 Host 已能传文件。
+通过正式远程 MCP 完成 ChatGrowing 连接和频道权限检查。文件字节通过当前 Host 已验证的 `material_intake_receive` 文件参数、下述正式本地直传，或用户主动选择的网页入口接收；不要从远程 MCP 文本参数发送本地路径、视频字节、传输密钥或 Host token。不可把“工具声明有 file 参数”直接当作当前 Host 已能传文件。
 
-单文件和批量文件均以服务端返回的 `ready`、固定 `file_id` 与素材版本建立发布清单。网页上传和 Agent 任务必须核对同一组织、用户可用范围与任务身份；没有可核对的交接能力时，不猜测素材对应关系。接收 `ready` 只证明 ChatGrowing 已保存并检查原件，之后仍须执行预览、一次提交和 YouTube 结果回读。Host 文件参数和网页入口都不可用时，准确报告接收能力缺口；不退回历史本地 helper、安装器或运行环境下载流程。
+单文件和批量文件均以服务端返回的 `ready`、固定 `file_id` 与素材版本建立发布清单。网页上传和 Agent 任务必须核对同一组织、用户可用范围与任务身份；没有可核对的交接能力时，不猜测素材对应关系。接收 `ready` 只证明 ChatGrowing 已保存并检查原件，之后仍须执行预览、一次提交和 YouTube 结果回读。已验证的接收入口均不可用时，准确报告接收能力缺口；不退回历史本地 helper、安装器或运行环境下载流程。
+
+## 本地文件直传（Codex）
+
+本 Skill 的 `scripts/local_transfer.py` 是独立标准库文件传输组件，仅处理用户明确选择的本地 MP4。不提供 MCP 服务、不登录、不读取 Host 凭据、不调用 YouTube。需 Host 允许执行本地 Python 3；缺失时明确报告，不自动安装运行环境。
+
+1. 确认工具发现中有 `material_local_transfer_prepare`，脚本存在。使用操作系统临时目录创建本任务私有目录（0700），将尚不存在的 `transfer.json` 作为状态路径。执行 `python3 <本 Skill 目录>/scripts/local_transfer.py prepare --file <用户选择的绝对路径> --state <私有状态路径> --gateway-url <当前已配置 Gateway URL>`。命令按 Host 的参数/转义规范构造。不得打印、读取到对话、提交或上传状态文件；它包含本机保留的随机密钥。
+2. 脚本 stdout 只输出公开清单。原样传入 `material_local_transfer_prepare`，不推断或补造摘要；工具返回非秘密的上传地址、固定文件身份及期限。
+3. 把工具返回的 JSON 对象通过 stdin 传给 `python3 <本 Skill 目录>/scripts/local_transfer.py send --state <同一私有状态路径>`。receipt 可暂存普通任务临时文件再重定向 stdin，不把密钥放命令行、环境变量或 URL。脚本核对同一 Gateway 与文件清单，按服务端偏移上传。
+4. `ready` 仅证明接收和校验完成。保留返回的 file_id/material_id/revision_id，再进入原发布清单、预览、一次提交和 YouTube 回读。沿用用户已明确给出的发布设置及确认，不要求重复确认。
+5. 网络中断或响应丢失，复用同一状态文件及 receipt 重跑 send；403 可能是传输授权到期或撤权，先用相同 prepare 清单调用 MCP 重核授权，不能归因于 OAuth 失效。未到 ready 不新建 request_key；文件变化则停止原传输，向用户说明变化。确认 ready 并保存非秘密回执后清除本任务私有状态文件及临时目录；不要清理其他任务。
+
+旧插件没有脚本时，需要包含该组件的一次插件更新；新增工具需 Host 正常发现/刷新。服务端拒绝或部署尚未就绪时保留任务，不读取 token 绕过，也不声称仅安装新版即可恢复。

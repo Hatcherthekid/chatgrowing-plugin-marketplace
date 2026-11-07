@@ -17,7 +17,7 @@ public-directory or curated Marketplace listing. Users do not copy an authorizat
 or configure a localhost callback.
 
 Authentication completion does not prove that the Remote Gateway is ready or that
-its tools entered the active task. Material files enter through the governed Host attachment or Console intake. Missing remote tools or unknown
+its tools entered the active task. Material files enter through a supported Host attachment, the reviewed local file-transfer script, or Console intake. The script uses a file-scoped proof authorized by the existing Gateway login; it never reads Host OAuth credentials. Missing remote tools or unknown
 auth status do not prove that an organization or external account is unauthorized.
 Use the native task startup state and explicit error before choosing recovery.
 If the Host explicitly requires a tool refresh, follow that Host recovery action.
@@ -36,7 +36,6 @@ resource ownership as the normal Tool path.
 
 The Git distribution repository may be public, but data is not. Reading ChatGrowing data requires Auth0
 sign-in, active organization membership, and an assigned resource scope. This
-package contains only reviewed configuration, Skills and brand assets. It contains no
-local runtime, server source, advertising credentials, tokens, or customer data.
+package contains reviewed configuration, Skills, brand assets and one standalone standard-library file-transfer script. It contains no local MCP server, private business implementation, advertising credentials, tokens, or customer data.
 YouTube writes require an authenticated, permission-checked submission of a fixed
 publication manifest matching the user's explicit request.
