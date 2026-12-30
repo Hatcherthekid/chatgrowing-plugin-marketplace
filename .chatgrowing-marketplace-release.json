@@ -1,12 +1,12 @@
 {
   "schema_version": "chatgrowing.public-marketplace-release.v1",
   "marketplace_name": "chatgrowing",
-  "recommended_plugin_version": "0.5.1",
-  "source_git_commit": "154dd237f2e20b4160a03165fdd988f73cb2f209",
-  "artifact_sha256": "ded885db8197f24d03fec9ec6d2a61ea99d5ab71ee5e44efcb0cbf2f504d2bbb",
-  "tool_schema_version": "AdsCapabilityMcpPublicSchema.v4",
-  "tool_schema_fingerprint": "1ae20ddea9d862fa1d1b04863964c09ea806539e7a0481a5a0c08a3745b6d36c",
-  "skill_bundle_fingerprint": "04934060081a7e4590df3a51fa0988efc0ce36068922fb8bac9eda318bd5d96a",
+  "recommended_plugin_version": "0.6.0",
+  "source_git_commit": "cb696cadfd7f738980d83fc739ad0b70e1d38083",
+  "artifact_sha256": "d178eaa16d2d397efe3aa8be0daec4e7cd40cb6a4904aad187c71a2d4dc0d38a",
+  "tool_schema_version": "AdsCapabilityMcpPublicSchema.v5",
+  "tool_schema_fingerprint": "4f935eb04a16b97fbe230ad4b9db0bfdb231e16accfe6dea0d95e3df9c9df893",
+  "skill_bundle_fingerprint": "36b1510e76511624e9f20f5060da2b61f53c2db9e3e71c1f0d220143870945ce",
   "mcp_resource": "https://chatgrowing.com/mcp",
   "oauth_scopes": [
     "ads.read",
@@ -17,13 +17,13 @@
   "oauth_client_id_metadata_document": "https://chatgpt.com/oauth/codex/npgGhq3mjJ9W/client.json",
   "compatibility_policy": "current_and_previous_stable_plugin",
   "publication_mode": "upgrade",
-  "rollback_plugin_version": "0.5.0",
+  "rollback_plugin_version": "0.5.1",
   "publication_gates_status": "passed",
   "tested_codex_versions": [
-    "0.166.0-alpha.5.1"
+    "0.177.3"
   ],
   "publication_gate_evidence_schema": "chatgrowing.publication-gate-evidence.v8",
-  "publication_gate_evidence_sha256": "65007f1ac2542024741efd98878425f4650f46ae57f9e75203511e74fae8cb14",
+  "publication_gate_evidence_sha256": "fa16b0d06b697be980b944f2ef48f6b782ada61002e09c6a3b07b6ea6250a18a",
   "update_contract": {
     "marketplace_snapshot": "source_type_aware",
     "git_source": "marketplace_upgrade_then_plugin_add",

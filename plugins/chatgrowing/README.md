@@ -1,7 +1,7 @@
 # ChatGrowing Agent Plugin
 
 ChatGrowing connects Codex to one governed Remote Agent Gateway for authorized Meta,
-Google Ads, TikTok Ads, and AppsFlyer reading, analysis, monitoring, and reporting. The
+Google Ads, TikTok Ads, and AppsFlyer reading, analysis and monitoring. The
 same ChatGrowing login can expose configured platform and material actions; those actions
 remain protected by server-side capabilities, resource bindings, explicit user intent,
 idempotency, and audit.

@@ -55,11 +55,21 @@ def fingerprint(stream):
     return before.st_size, digest.hexdigest()
 
 
-def gateway_base(url):
-    parsed = urlsplit(url)
-    if (parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password
-            or parsed.query or parsed.fragment or not parsed.path.endswith('/mcp')
+def gateway_url(url):
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        fail('gateway_url_invalid')
+    if (parsed.scheme != 'https' or parsed.netloc.lower() not in ('chatgrowing.com', 'chatgrowing.com:443')
+            or parsed.query or parsed.fragment or any(c.isspace() for c in url)
+            or not re.fullmatch(r'/[a-zA-Z0-9_./-]+', parsed.path)
             or any(part in ('.', '..') for part in parsed.path.split('/'))):
+        fail('gateway_url_invalid')
+    return parsed
+
+
+def gateway_base(url):
+    if not gateway_url(url).path.endswith('/mcp'):
         fail('gateway_url_invalid')
     return url[:-4].rstrip('/')
 
@@ -95,7 +105,7 @@ def prepare(path, state_path, gateway_url):
 
 
 def request(url, proof, method, data=None):
-    parsed = urlsplit(url)
+    parsed = gateway_url(url)
     connection = http.client.HTTPSConnection(parsed.hostname, parsed.port or 443, timeout=90)
     headers = {'X-ChatGrowing-Upload-Proof': proof, 'Accept': 'application/json'}
     if data is not None:
