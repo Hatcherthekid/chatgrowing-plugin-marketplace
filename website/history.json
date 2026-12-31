@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.5.1",
+    "date": "2026-11-08T01:23:37+08:00",
+    "title": "Direct transfer for local YouTube videos",
+    "body": "Send a selected local video file through the ChatGrowing upload flow. The small Python helper transfers file bytes without running a local MCP server. Account access and publishing stay on the service.",
+    "url": "https://github.com/Hatcherthekid/chatgrowing-plugin-marketplace/commit/fc218233f7594ecf6deaad2c9aa9b5617e5ff22d",
+    "kind": "marketplace"
+  },
+  {
+    "version": "0.5.0",
+    "date": "2026-10-18T13:16:54+08:00",
+    "title": "One remote connection for ads and materials",
+    "body": "Material operations now use the same ChatGrowing connection as ads. The plugin no longer starts a separate local material server. Setup guidance distinguishes connection problems from account access issues.",
+    "url": "https://github.com/Hatcherthekid/chatgrowing-plugin-marketplace/commit/06b5d2b2f7a3a415af9b1694e5865a111182c5b6",
+    "kind": "marketplace"
+  },
+  {
     "version": "0.4.3",
     "date": "2026-09-15T16:14:12+08:00",
     "title": "Google sign-in callback correction",

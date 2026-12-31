@@ -39,7 +39,8 @@ class ArchiveTests(unittest.TestCase):
         expected={'0.1.0','0.1.2','0.1.3','0.1.4','0.1.5','0.1.6','0.1.7','0.1.8','0.1.9','0.2.0','0.2.1','0.2.2','0.2.3','0.3.0'}
         self.assertTrue(expected.issubset({r['version'] for r in history}))
         rows=sync.combine([release('0.4.4')],history)
-        self.assertEqual(len(rows),21)
+        self.assertEqual(len(rows),23)
+        self.assertEqual([r['version'] for r in rows[:2]],['0.5.1','0.5.0'])
         page=sync.render(rows,(sync.BASE/'template.html').read_text())
         for version in expected:
             self.assertIn('data-version="'+version+'"',page)
